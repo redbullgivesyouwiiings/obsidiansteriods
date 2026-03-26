@@ -1,0 +1,460 @@
+/* ============================================================
+   ObsidianSteroids - Help Page Styles
+   ============================================================ */
+
+/* --- Help Page Container --- */
+.os-help-page {
+  padding: 32px 28px 48px;
+  max-width: 820px;
+  margin: 0 auto;
+  color: #d4d4d8;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  line-height: 1.6;
+  overflow-y: auto;
+  max-height: 100%;
+}
+
+/* --- Header --- */
+.os-help-header {
+  text-align: center;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(124, 138, 255, 0.18);
+}
+
+.os-help-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e4e4e7;
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.os-help-subtitle {
+  font-size: 15px;
+  color: #8b8b9a;
+  margin: 0 0 20px;
+}
+
+.os-help-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #7c8aff 0%, #6366f1 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.os-help-tour-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+}
+
+.os-help-tour-btn:active {
+  transform: translateY(0);
+}
+
+.os-help-tour-icon {
+  font-size: 12px;
+}
+
+/* --- Sections --- */
+.os-help-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.os-help-section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.os-help-section:hover {
+  border-color: rgba(124, 138, 255, 0.2);
+}
+
+.os-help-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  color: #d4d4d8;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.os-help-section-header:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.os-help-section-icon {
+  font-size: 20px;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.os-help-section-title {
+  flex: 1;
+}
+
+.os-help-section-chevron {
+  font-size: 11px;
+  color: #6b6b7b;
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.os-help-section--expanded .os-help-section-chevron {
+  transform: rotate(180deg);
+}
+
+/* Collapsible body */
+.os-help-section-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              padding 0.25s ease;
+  padding: 0 20px;
+}
+
+.os-help-section--expanded .os-help-section-body {
+  max-height: 2000px;
+  padding: 0 20px 20px;
+}
+
+/* --- Steps --- */
+.os-help-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  counter-reset: none;
+}
+
+.os-help-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.os-help-step:last-child {
+  border-bottom: none;
+}
+
+.os-help-step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(124, 138, 255, 0.15);
+  color: #7c8aff;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.os-help-step-text {
+  font-size: 14px;
+  color: #b0b0be;
+  line-height: 1.55;
+}
+
+.os-help-step-text strong {
+  color: #d4d4d8;
+}
+
+.os-help-step-text code {
+  background: rgba(124, 138, 255, 0.12);
+  color: #a5adff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* --- KBD / Key Styling --- */
+.os-help-step-text kbd,
+.os-help-shortcuts-table kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12px;
+  color: #d4d4d8;
+  line-height: 1.4;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  vertical-align: middle;
+}
+
+.os-key-plus {
+  color: #6b6b7b;
+  font-size: 11px;
+  margin: 0 1px;
+}
+
+/* --- Keyboard Shortcuts Table --- */
+.os-help-shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.os-help-shortcuts-table thead th {
+  text-align: left;
+  padding: 10px 12px;
+  color: #8b8b9a;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.os-help-shortcuts-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background 0.12s ease;
+}
+
+.os-help-shortcuts-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.os-help-shortcuts-table td {
+  padding: 8px 12px;
+}
+
+.os-shortcut-keys {
+  white-space: nowrap;
+  width: 200px;
+}
+
+.os-shortcut-action {
+  color: #b0b0be;
+}
+
+/* --- Flowchart --- */
+.os-help-flowchart-wrap {
+  margin: 16px 0 4px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  overflow-x: auto;
+}
+
+.os-help-flowchart {
+  display: block;
+  max-width: 100%;
+}
+
+.os-fc-node rect {
+  fill: rgba(124, 138, 255, 0.1);
+  stroke: #7c8aff;
+  stroke-width: 1.5;
+  transition: fill 0.2s ease;
+}
+
+.os-fc-node:hover rect {
+  fill: rgba(124, 138, 255, 0.2);
+}
+
+.os-fc-node text {
+  fill: #d4d4d8;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.os-fc-edge {
+  stroke: #7c8aff;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  opacity: 0.6;
+}
+
+/* --- Tour Overlay --- */
+.os-tour-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100000;
+  pointer-events: none;
+}
+
+.os-tour-backdrop {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.65);
+  pointer-events: auto;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.os-tour-highlight {
+  position: absolute;
+  border: 2px solid #7c8aff;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px rgba(124, 138, 255, 0.2),
+              0 0 24px rgba(124, 138, 255, 0.15);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  animation: os-tour-pulse 2s infinite;
+}
+
+@keyframes os-tour-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(124, 138, 255, 0.2),
+                0 0 24px rgba(124, 138, 255, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(124, 138, 255, 0.3),
+                0 0 32px rgba(124, 138, 255, 0.25);
+  }
+}
+
+/* --- Tour Tooltip --- */
+.os-tour-tooltip {
+  position: absolute;
+  width: 300px;
+  background: #1e1e2e;
+  border: 1px solid rgba(124, 138, 255, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.os-tour-tooltip-arrow {
+  display: none; /* Simplified: positioned dynamically */
+}
+
+.os-tour-tooltip-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e4e4e7;
+  margin-bottom: 8px;
+}
+
+.os-tour-tooltip-desc {
+  font-size: 13px;
+  color: #a1a1aa;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.os-tour-tooltip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.os-tour-step-indicator {
+  font-size: 12px;
+  color: #6b6b7b;
+  font-weight: 500;
+}
+
+.os-tour-tooltip-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.os-tour-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.os-tour-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.os-tour-btn--skip {
+  background: rgba(255, 255, 255, 0.06);
+  color: #8b8b9a;
+}
+
+.os-tour-btn--skip:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.os-tour-btn--prev {
+  background: rgba(255, 255, 255, 0.06);
+  color: #d4d4d8;
+}
+
+.os-tour-btn--prev:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.os-tour-btn--next {
+  background: linear-gradient(135deg, #7c8aff 0%, #6366f1 100%);
+  color: #fff;
+}
+
+.os-tour-btn--next:hover:not(:disabled) {
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .os-help-page {
+    padding: 20px 16px 36px;
+  }
+
+  .os-help-title {
+    font-size: 22px;
+  }
+
+  .os-help-section-header {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+
+  .os-help-section-body {
+    padding: 0 16px;
+  }
+
+  .os-help-section--expanded .os-help-section-body {
+    padding: 0 16px 16px;
+  }
+
+  .os-tour-tooltip {
+    width: 260px;
+    padding: 16px;
+  }
+
+  .os-shortcut-keys {
+    width: auto;
+  }
+}

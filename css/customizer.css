@@ -1,0 +1,219 @@
+/* ============================================================
+   ObsidianSteroids - Color Customizer Panel Styles
+   ============================================================ */
+
+.os-customizer-panel {
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  color: #d4d4d8;
+  overflow-y: auto;
+}
+
+/* --- Title --- */
+.os-customizer-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e4e4e7;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* --- Preset Themes --- */
+.os-customizer-presets {
+  margin-bottom: 16px;
+}
+
+.os-customizer-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.os-customizer-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+  color: #d4d4d8;
+}
+
+.os-customizer-preset-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.os-customizer-preset-btn--active {
+  border-color: var(--os-accent-primary, #7c8aff);
+  background: rgba(124, 138, 255, 0.08);
+  box-shadow: 0 0 0 1px var(--os-accent-primary, #7c8aff);
+}
+
+.os-customizer-preset-swatch {
+  display: flex;
+  gap: 3px;
+  height: 20px;
+}
+
+.os-customizer-preset-swatch span {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.os-customizer-preset-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: #a1a1aa;
+  white-space: nowrap;
+}
+
+.os-customizer-preset-btn--active .os-customizer-preset-name {
+  color: var(--os-accent-primary, #7c8aff);
+}
+
+/* --- Current Theme Label --- */
+.os-customizer-current-theme {
+  font-size: 12px;
+  color: #6b6b7b;
+  margin-bottom: 20px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* --- Color Property Groups --- */
+.os-customizer-group {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.os-customizer-group:last-of-type {
+  border-bottom: none;
+}
+
+.os-customizer-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b8b9a;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+/* --- Color Row --- */
+.os-customizer-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  gap: 8px;
+}
+
+.os-customizer-color-label {
+  font-size: 13px;
+  color: #b0b0be;
+  flex: 1;
+  min-width: 0;
+}
+
+.os-customizer-color-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Native color input styling */
+.os-customizer-color-input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0;
+  background: none;
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.os-customizer-color-input:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.os-customizer-color-input:focus {
+  outline: none;
+  border-color: var(--os-accent-primary, #7c8aff);
+}
+
+.os-customizer-color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.os-customizer-color-input::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+.os-customizer-color-input::-moz-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+.os-customizer-color-hex {
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  color: #6b6b7b;
+  min-width: 64px;
+  text-align: right;
+}
+
+/* --- Reset Button --- */
+.os-customizer-reset-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #a1a1aa;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.os-customizer-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+}
+
+/* --- Smooth transitions on theme change --- */
+body,
+body * {
+  transition: background-color 0.3s ease,
+              border-color 0.3s ease,
+              color 0.15s ease;
+}
+
+/* Disable transitions during initial load to avoid flash */
+body.os-no-transition,
+body.os-no-transition * {
+  transition: none !important;
+}
