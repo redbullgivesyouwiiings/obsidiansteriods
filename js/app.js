@@ -47,6 +47,7 @@
       try {
         this._createModules();
         this._loadSavedState();
+        this._setupBrainMapEvents();
         this._setupTabs();
         this._setupToolbar();
         this._setupSidebar();
@@ -118,6 +119,149 @@
           this.search.init(searchInput, this.brainMap, this.nodeManager);
         }
       }
+    }
+
+    // ── BrainMap Event Wiring ─────────────────────────────
+    // This is the critical bridge: BrainMap emits events from canvas
+    // interactions, and we wire them to NodeManager/ConnectionManager/Sidebar.
+
+    _setupBrainMapEvents() {
+      if (!this.brainMap || !this.brainMap.on) return;
+      var self = this;
+
+      // Double-click empty canvas → create node at that position
+      this.brainMap.on('canvas:dblclick', function (data) {
+        self.pushUndo();
+        if (self.nodeManager && self.nodeManager.create) {
+          var node = self.nodeManager.create({
+            x: data.x,
+            y: data.y,
+            title: 'New Node',
+            content: '',
+          });
+          if (self.brainMap && self.brainMap.addNode) {
+            self.brainMap.addNode(node);
+          }
+          self.selectNode(node);
+          self.showToast('Node created.', 'info');
+        }
+      });
+
+      // Double-click a node → open editor
+      this.brainMap.on('node:dblclick', function (node) {
+        self.selectNode(node);
+        self._openNodeEditor(node);
+      });
+
+      // Connection request (user clicked two nodes in connect mode)
+      this.brainMap.on('connection:request', function (data) {
+        self.pushUndo();
+        if (self.connectionManager && self.connectionManager.create) {
+          var conn = self.connectionManager.create({
+            fromId: data.fromId,
+            toId: data.toId,
+          });
+          if (conn && self.brainMap && self.brainMap.addConnection) {
+            self.brainMap.addConnection(conn);
+          }
+          self.showToast('Connected.', 'info');
+        }
+        // Switch back to select tool after connecting
+        if (self.brainMap && self.brainMap.setTool) {
+          self.brainMap.setTool('select');
+        }
+      });
+
+      // Delete node request (from context menu or keyboard in BrainMap)
+      this.brainMap.on('node:delete', function (data) {
+        self.pushUndo();
+        var nodeId = data.id;
+
+        // Remove connections for this node
+        if (self.connectionManager && self.connectionManager.getForNode) {
+          var conns = self.connectionManager.getForNode(nodeId) || [];
+          conns.forEach(function (conn) {
+            if (self.brainMap && self.brainMap.removeConnection) {
+              self.brainMap.removeConnection(conn.id);
+            }
+          });
+          if (self.connectionManager.removeForNode) {
+            self.connectionManager.removeForNode(nodeId);
+          }
+        }
+
+        // Remove node
+        if (self.nodeManager && self.nodeManager.remove) {
+          self.nodeManager.remove(nodeId);
+        }
+        if (self.brainMap && self.brainMap.removeNode) {
+          self.brainMap.removeNode(nodeId);
+        }
+
+        if (self.selectedNode && self.selectedNode.id === nodeId) {
+          self.selectedNode = null;
+          self._updateSidebar();
+        }
+        self.showToast('Deleted.', 'info');
+      });
+
+      // Delete connection request
+      this.brainMap.on('connection:delete', function (data) {
+        self.pushUndo();
+        if (self.connectionManager && self.connectionManager.remove) {
+          self.connectionManager.remove(data.id);
+        }
+        if (self.brainMap && self.brainMap.removeConnection) {
+          self.brainMap.removeConnection(data.id);
+        }
+        self.showToast('Connection removed.', 'info');
+      });
+
+      // Node drag end → sync positions back to nodeManager
+      this.brainMap.on('node:dragend', function (data) {
+        if (!self.nodeManager) return;
+        (data.selectedIds || []).forEach(function (nid) {
+          var bmNode = self.brainMap.nodes[nid];
+          if (bmNode && self.nodeManager.update) {
+            self.nodeManager.update(nid, { x: bmNode.x, y: bmNode.y });
+          }
+        });
+      });
+
+      // Node selected event (from panToNode / search)
+      this.brainMap.on('node:selected', function (data) {
+        var node = self.brainMap.nodes[data.id];
+        if (node) {
+          self.selectedNode = node;
+          self._updateSidebar();
+        }
+      });
+
+      // Color pick from context menu
+      this.brainMap.on('node:colorpick', function (node) {
+        self.selectNode(node);
+        // Focus the bg color picker in sidebar
+        var bgPicker = document.getElementById('node-bg-color');
+        if (bgPicker) bgPicker.click();
+      });
+
+      // Detect node click for sidebar sync — use mousedown polling
+      // BrainMap doesn't emit a select event on single click, so we poll
+      this._selectionSyncInterval = setInterval(function () {
+        if (!self.brainMap) return;
+        var selectedIds = Array.from(self.brainMap.selectedNodeIds);
+        var currentId = self.selectedNode ? self.selectedNode.id : null;
+        if (selectedIds.length === 1 && selectedIds[0] !== currentId) {
+          var node = self.brainMap.nodes[selectedIds[0]];
+          if (node) {
+            self.selectedNode = node;
+            self._updateSidebar();
+          }
+        } else if (selectedIds.length === 0 && currentId !== null) {
+          self.selectedNode = null;
+          self._updateSidebar();
+        }
+      }, 100);
     }
 
     // ── Saved State ────────────────────────────────────────
@@ -423,14 +567,14 @@
         });
       }
 
-      // Background color
+      // Background color (BrainMap uses 'color' for node fill)
       var bgColor = sidebar.querySelector('#node-bg-color');
       if (bgColor) {
         bgColor.addEventListener('input', function () {
           if (self.selectedNode) {
-            self.selectedNode.bgColor = bgColor.value;
+            self.selectedNode.color = bgColor.value;
             if (self.brainMap && self.brainMap.updateNode) {
-              self.brainMap.updateNode(self.selectedNode.id, { bgColor: bgColor.value });
+              self.brainMap.updateNode(self.selectedNode.id, { color: bgColor.value });
             }
             if (self.brainMap && self.brainMap.render) self.brainMap.render();
           }
@@ -556,15 +700,15 @@
         contentInput.disabled = empty;
       }
       if (bgColor) {
-        bgColor.value = empty ? '#ffffff' : node.bgColor || '#ffffff';
+        bgColor.value = empty ? '#7c3aed' : node.color || '#7c3aed';
         bgColor.disabled = empty;
       }
       if (textColor) {
-        textColor.value = empty ? '#000000' : node.textColor || '#000000';
+        textColor.value = empty ? '#ffffff' : node.textColor || '#ffffff';
         textColor.disabled = empty;
       }
       if (borderColor) {
-        borderColor.value = empty ? '#cccccc' : node.borderColor || '#cccccc';
+        borderColor.value = empty ? '#6d28d9' : node.borderColor || '#6d28d9';
         borderColor.disabled = empty;
       }
       if (tagInput) {

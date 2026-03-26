@@ -609,20 +609,16 @@
     });
 
     /* ===== Canvas sizing ===== */
-    function resizeCanvases() {
-      const main = document.getElementById('brain-map-canvas');
-      const container = document.getElementById('canvasContainer');
-      if (main && container) {
-        main.width = container.clientWidth;
-        main.height = container.clientHeight;
-      }
+    /* Main brain-map canvas is sized by BrainMap._resizeCanvas() with DPI support.
+       We only size the demo canvas here. */
+    function resizeDemoCanvas() {
       const demo = document.getElementById('demoCanvas');
       if (demo) {
         demo.width = demo.parentElement.clientWidth;
       }
     }
-    window.addEventListener('resize', resizeCanvases);
-    window.addEventListener('DOMContentLoaded', resizeCanvases);
+    window.addEventListener('resize', resizeDemoCanvas);
+    window.addEventListener('DOMContentLoaded', resizeDemoCanvas);
 
     /* ===== Demo Canvas Interaction ===== */
     (function() {
