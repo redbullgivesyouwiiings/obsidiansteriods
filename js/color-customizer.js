@@ -60,21 +60,21 @@
    */
   var THEMES = {
     Obsidian: {
-      '--os-bg-canvas': '#1a1a2e',
-      '--os-bg-sidebar': '#16162a',
-      '--os-bg-header': '#12122244',
-      '--os-node-fill': '#2a2a40',
-      '--os-node-border': '#4a4a6a',
-      '--os-node-text': '#d4d4d8',
-      '--os-connection-color': '#4a4a6a',
-      '--os-connection-hover': '#7c8aff',
-      '--os-accent-primary': '#7c8aff',
-      '--os-accent-secondary': '#a78bfa',
+      '--os-bg-canvas': '#ffffff',
+      '--os-bg-sidebar': '#f8f7fc',
+      '--os-bg-header': '#f1eef9',
+      '--os-node-fill': '#7c3aed',
+      '--os-node-border': '#6d28d9',
+      '--os-node-text': '#ffffff',
+      '--os-connection-color': '#8b5cf6',
+      '--os-connection-hover': '#a78bfa',
+      '--os-accent-primary': '#7c3aed',
+      '--os-accent-secondary': '#8b5cf6',
       '--os-accent-danger': '#ef4444',
-      '--os-grid-dot': '#2a2a4a',
-      '--os-minimap-bg': '#12122a',
-      '--os-minimap-node': '#7c8aff',
-      '--os-minimap-viewport': 'rgba(124,138,255,0.25)'
+      '--os-grid-dot': '#e8e4f3',
+      '--os-minimap-bg': '#f8f7fc',
+      '--os-minimap-node': '#7c3aed',
+      '--os-minimap-viewport': 'rgba(124,58,237,0.2)'
     },
     Midnight: {
       '--os-bg-canvas': '#0d1b2a',

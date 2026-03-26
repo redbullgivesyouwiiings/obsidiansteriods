@@ -199,8 +199,8 @@
     if (!node.id) node.id = generateId();
     var defaults = {
       x: 0, y: 0, width: 160, height: 60,
-      title: 'New Node', content: '', color: '#3b82f6',
-      borderColor: '#2563eb', textColor: '#ffffff', fontSize: 14,
+      title: 'New Node', content: '', color: '#7c3aed',
+      borderColor: '#6d28d9', textColor: '#ffffff', fontSize: 14,
       shape: 'roundrect', image: null, links: [], tags: []
     };
     for (var k in defaults) {
@@ -236,8 +236,8 @@
   BrainMap.prototype.addConnection = function (conn) {
     if (!conn.id) conn.id = generateId();
     var defaults = {
-      fromId: null, toId: null, color: '#6b7280', width: 2,
-      style: 'solid', label: '', labelColor: '#374151', animated: false
+      fromId: null, toId: null, color: '#8b5cf6', width: 2,
+      style: 'solid', label: '', labelColor: '#5b5682', animated: false
     };
     for (var k in defaults) {
       if (conn[k] === undefined) conn[k] = defaults[k];
@@ -571,15 +571,15 @@
     this._removeContextMenu();
 
     var menu = document.createElement('div');
-    menu.style.cssText = 'position:fixed;z-index:10000;background:#1f2937;border:1px solid #374151;border-radius:6px;padding:4px 0;min-width:160px;box-shadow:0 4px 12px rgba(0,0,0,0.3);font-family:system-ui,sans-serif;font-size:13px;color:#e5e7eb;';
+    menu.style.cssText = 'position:fixed;z-index:10000;background:#ffffff;border:1px solid #d4cde6;border-radius:8px;padding:4px 0;min-width:170px;box-shadow:0 8px 24px rgba(124,58,237,0.15);font-family:system-ui,sans-serif;font-size:13px;color:#1e1b4b;';
 
     var self = this;
 
     function addItem(label, callback) {
       var item = document.createElement('div');
       item.textContent = label;
-      item.style.cssText = 'padding:6px 14px;cursor:pointer;';
-      item.addEventListener('mouseenter', function () { item.style.background = '#374151'; });
+      item.style.cssText = 'padding:8px 14px;cursor:pointer;transition:background 150ms;border-radius:4px;margin:0 4px;';
+      item.addEventListener('mouseenter', function () { item.style.background = '#f1eef9'; });
       item.addEventListener('mouseleave', function () { item.style.background = 'transparent'; });
       item.addEventListener('click', function () {
         self._removeContextMenu();
@@ -590,7 +590,7 @@
 
     function addSeparator() {
       var sep = document.createElement('div');
-      sep.style.cssText = 'height:1px;background:#374151;margin:4px 0;';
+      sep.style.cssText = 'height:1px;background:#e8e4f3;margin:4px 8px;';
       menu.appendChild(sep);
     }
 
@@ -662,8 +662,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    // Background
-    ctx.fillStyle = '#0f172a';
+    // Background — white
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, w, h);
 
     // Grid
@@ -703,7 +703,7 @@
     var offsetX = (w / 2 - cam.x * cam.zoom) % spacing;
     var offsetY = (h / 2 - cam.y * cam.zoom) % spacing;
 
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.15)';
+    ctx.fillStyle = 'rgba(124, 58, 237, 0.12)';
     for (var x = offsetX; x < w; x += spacing) {
       for (var y = offsetY; y < h; y += spacing) {
         ctx.beginPath();
@@ -733,7 +733,7 @@
       ctx.moveTo(x1, y1);
       ctx.bezierCurveTo(cx1, cy1, cx2, cy2, x2, y2);
 
-      ctx.strokeStyle = selected ? '#f59e0b' : (hovered ? '#93c5fd' : c.color);
+      ctx.strokeStyle = selected ? '#7c3aed' : (hovered ? '#a78bfa' : c.color);
       ctx.lineWidth = (selected || hovered ? c.width + 1 : c.width);
 
       if (c.style === 'dashed') {
@@ -749,7 +749,7 @@
 
       // Animated dash
       if (c.animated) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.strokeStyle = 'rgba(124,58,237,0.3)';
         ctx.lineWidth = c.width;
         var offset = (Date.now() / 30) % 20;
         ctx.setLineDash([6, 14]);
@@ -768,7 +768,7 @@
       var ay = bezierPoint(t, y1, cy1, cy2, y2);
       var angle = Math.atan2(y2 - ay, x2 - ax);
       var arrowSize = 8;
-      ctx.fillStyle = selected ? '#f59e0b' : c.color;
+      ctx.fillStyle = selected ? '#7c3aed' : c.color;
       ctx.beginPath();
       ctx.moveTo(x2, y2);
       ctx.lineTo(x2 - arrowSize * Math.cos(angle - 0.3), y2 - arrowSize * Math.sin(angle - 0.3));
@@ -802,7 +802,7 @@
     ctx.beginPath();
     ctx.moveTo(srcNode.x, srcNode.y);
     ctx.lineTo(mx, my);
-    ctx.strokeStyle = 'rgba(59, 130, 246, 0.5)';
+    ctx.strokeStyle = 'rgba(124, 58, 237, 0.5)';
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 4]);
     ctx.stroke();
@@ -831,7 +831,7 @@
       var r = 10;
 
       // Shadow
-      ctx.shadowColor = selected ? 'rgba(59, 130, 246, 0.4)' : 'rgba(0, 0, 0, 0.3)';
+      ctx.shadowColor = selected ? 'rgba(124, 58, 237, 0.4)' : 'rgba(124, 58, 237, 0.1)';
       ctx.shadowBlur = selected ? 16 : 8;
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 2;
@@ -861,7 +861,7 @@
       // Border
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = selected ? '#f59e0b' : (hovered ? '#93c5fd' : n.borderColor);
+      ctx.strokeStyle = selected ? '#7c3aed' : (hovered ? '#a78bfa' : n.borderColor);
       ctx.lineWidth = selected ? 3 : (hovered ? 2 : 1.5);
       ctx.stroke();
 
@@ -912,8 +912,8 @@
     var my = canvasH - mm.height - pad;
 
     // Background
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-    ctx.strokeStyle = '#374151';
+    ctx.fillStyle = 'rgba(248, 247, 252, 0.92)';
+    ctx.strokeStyle = '#d4cde6';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.rect(mx, my, mm.width, mm.height);
@@ -947,7 +947,7 @@
     var offY = my + (mm.height - worldH * scale) / 2;
 
     // Draw connections
-    ctx.strokeStyle = 'rgba(107, 114, 128, 0.4)';
+    ctx.strokeStyle = 'rgba(139, 92, 246, 0.3)';
     ctx.lineWidth = 0.5;
     var cids = Object.keys(this.connections);
     for (i = 0; i < cids.length; i++) {
@@ -966,7 +966,7 @@
       var nd = this.nodes[ids[i]];
       var nx = offX + (nd.x - minX) * scale;
       var ny = offY + (nd.y - minY) * scale;
-      ctx.fillStyle = this.selectedNodeIds.has(nd.id) ? '#f59e0b' : nd.color;
+      ctx.fillStyle = this.selectedNodeIds.has(nd.id) ? '#7c3aed' : nd.color;
       ctx.beginPath();
       ctx.arc(nx, ny, Math.max(2, 3 * scale), 0, Math.PI * 2);
       ctx.fill();
@@ -980,7 +980,7 @@
     var vw = (vpBottomRight.x - vpTopLeft.x) * scale;
     var vh = (vpBottomRight.y - vpTopLeft.y) * scale;
 
-    ctx.strokeStyle = 'rgba(59, 130, 246, 0.7)';
+    ctx.strokeStyle = 'rgba(124, 58, 237, 0.6)';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(vx, vy, vw, vh);
   };

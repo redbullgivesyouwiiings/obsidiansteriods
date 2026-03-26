@@ -730,28 +730,13 @@
     // ── Context Menu ───────────────────────────────────────
 
     _setupContextMenu() {
-      var self = this;
+      // BrainMap handles its own context menu natively on the canvas.
+      // We only store a reference for the hideContextMenu escape-key handler.
+      this.contextMenuEl = null;
 
-      // Create the context menu element once
-      this.contextMenuEl = document.createElement('div');
-      this.contextMenuEl.className = 'context-menu';
-      this.contextMenuEl.style.display = 'none';
-      document.body.appendChild(this.contextMenuEl);
-
-      // Hide on any click
-      document.addEventListener('click', function () {
-        self._hideContextMenu();
-      });
-
-      // Show on right-click over the canvas area
-      var canvas = document.getElementById('brain-map-canvas');
-      if (canvas) {
-        canvas.addEventListener('contextmenu', function (e) {
-          e.preventDefault();
-          var items = self._buildContextMenuItems(e);
-          self.showContextMenu(e.clientX, e.clientY, items);
-        });
-      }
+      // Hide the static HTML context menu (it's a leftover, BrainMap creates its own)
+      var staticMenu = document.getElementById('context-menu');
+      if (staticMenu) staticMenu.style.display = 'none';
     }
 
     _buildContextMenuItems(event) {

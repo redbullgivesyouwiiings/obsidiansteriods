@@ -18,11 +18,11 @@
   var CONNECTION_DEFAULTS = {
     fromId: null,
     toId: null,
-    color: '#6b7280',
+    color: '#8b5cf6',
     width: 2,
     style: 'solid',
     label: '',
-    labelColor: '#374151',
+    labelColor: '#5b5682',
     animated: false
   };
 
