@@ -154,14 +154,13 @@ html, body {
 .app-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: var(--header-height);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-3);
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-default);
   position: relative;
   z-index: 100;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .header-left {
@@ -187,9 +186,9 @@ html, body {
 }
 
 .header-center {
-  flex: 1;
-  max-width: 480px;
-  margin: 0 auto;
+  flex: 0 1 280px;
+  min-width: 160px;
+  position: relative;
 }
 
 .search-bar {
@@ -246,10 +245,10 @@ html, body {
   background: var(--bg-elevated);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-  max-height: 320px;
+  box-shadow: 0 8px 24px rgba(124,58,237,0.15);
+  max-height: 280px;
   overflow-y: auto;
-  z-index: 1000;
+  z-index: 200;
 }
 .os-search-result-item {
   display: flex;
@@ -488,26 +487,29 @@ html, body {
 /* ===== FLOATING TOOLBAR ===== */
 .floating-toolbar {
   position: absolute;
-  top: var(--space-4);
+  bottom: var(--space-4);
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: var(--toolbar-gap);
-  padding: var(--space-1);
+  padding: var(--space-1) var(--space-2);
   background: var(--bg-elevated);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   z-index: 50;
   backdrop-filter: blur(12px);
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100% - 2rem);
 }
 .toolbar-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   background: transparent;
   border: none;
   border-radius: var(--radius-md);
@@ -515,6 +517,11 @@ html, body {
   cursor: pointer;
   transition: all var(--transition-fast);
   position: relative;
+  flex-shrink: 0;
+}
+.toolbar-btn svg {
+  width: 18px;
+  height: 18px;
 }
 .toolbar-btn:hover {
   background: var(--surface-hover);
@@ -1192,9 +1199,8 @@ kbd {
     width: 0;
   }
   .floating-toolbar {
-    bottom: var(--space-4);
-    top: auto;
-    left: 50%;
+    bottom: var(--space-2);
+    padding: var(--space-1);
   }
   .help-cards {
     grid-template-columns: 1fr;
